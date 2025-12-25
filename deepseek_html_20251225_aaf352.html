@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Saudação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #000;
+        }
+        
+        h1:hover {
+            transform: scale(1.05);
+        }
+        
+        .status {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .instructions h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .instructions p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .click-count {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #2575fc;
+            font-weight: bold;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Animação para a transição */
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="greeting" onclick="changeGreeting()">Olá</h1>
+        
+        <div class="status" id="status">Clique na palavra acima para mudar a saudação</div>
+        
+        <div class="click-count" id="clickCount">Você clicou 0 vez(es)</div>
+        
+        <div class="instructions">
+            <h2>Como funciona:</h2>
+            <p>1. A palavra "Olá" está em preto, conforme solicitado.</p>
+            <p>2. Ao clicar na palavra, ela muda para "Bem vindo".</p>
+            <p>3. Clique novamente para voltar para "Olá".</p>
+            <p>4. O contador acima registra quantas vezes você clicou.</p>
+        </div>
+        
+        <div class="footer">
+            Site criado com HTML, CSS e JavaScript
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let isHello = true;
+        
+        function changeGreeting() {
+            const greetingElement = document.getElementById('greeting');
+            const statusElement = document.getElementById('status');
+            const clickCountElement = document.getElementById('clickCount');
+            
+            // Adiciona animação de fade out
+            greetingElement.classList.add('fade-out');
+            
+            // Após a animação de fade out, muda o texto e faz fade in
+            setTimeout(() => {
+                if (isHello) {
+                    greetingElement.textContent = 'Bem vindo';
+                    statusElement.textContent = 'Saudação alterada para "Bem vindo"';
+                    isHello = false;
+                } else {
+                    greetingElement.textContent = 'Olá';
+                    statusElement.textContent = 'Saudação alterada para "Olá"';
+                    isHello = true;
+                }
+                
+                // Incrementa o contador de cliques
+                clickCount++;
+                clickCountElement.textContent = `Você clicou ${clickCount} vez(es)`;
+                
+                // Remove a classe de fade out e adiciona fade in
+                greetingElement.classList.remove('fade-out');
+                greetingElement.classList.add('fade-in');
+                
+                // Remove a classe de fade in após a animação
+                setTimeout(() => {
+                    greetingElement.classList.remove('fade-in');
+                }, 500);
+                
+            }, 500);
+        }
+        
+        // Adiciona efeito de hover via JavaScript também
+        document.getElementById('greeting').addEventListener('mouseenter', function() {
+            this.style.textShadow = '2px 2px 4px rgba(0,0,0,0.2)';
+        });
+        
+        document.getElementById('greeting').addEventListener('mouseleave', function() {
+            this.style.textShadow = 'none';
+        });
+    </script>
+</body>
+</html>
